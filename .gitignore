@@ -1,2 +1,4 @@
 *.pdf
 *.root
+*.npz
+*.npy.DS_Store

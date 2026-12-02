@@ -18,5 +18,9 @@ with uproot.open("./AnalysisResults.root") as file:
         members[name] = obj.all_members
         print(f"\nMembers of {name}:", members[name])
 
+for key, value in members.items():
+    print(f"\nvalues of {key}: ", value)
+
+
 
 print("Script finished!")
