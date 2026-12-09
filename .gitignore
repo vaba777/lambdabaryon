@@ -1,4 +1,14 @@
 *.pdf
 *.root
 *.npz
-*.npy.DS_Store
+*.npy
+*.DS_Store
+*./caml
+*.csv
+*.parquet
+*.json
+*.css
+*.woff
+*.js
+*.csv
+training_test_val_data/
