@@ -8,7 +8,7 @@ root = Path("root_export")
 out_dir = Path("training_test_val_data")
 out_dir.mkdir(parents=True, exist_ok=True)
 
-numb_obs = 2_000_000
+numb_obs = 5_000_000
 
 # ---------- column names ----------
 cols_background = json.load(open(root / "Lbtask_fNtupleLambdabUPGBackground_columns.json"))
