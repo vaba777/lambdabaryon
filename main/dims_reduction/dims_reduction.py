@@ -1,7 +1,7 @@
 import numpy as np
 
-from main.pca import pca
-from main.fishers_discriminant import fishers_discriminant, overlap_coefficient
+from main.dims_reduction.principal_components import pca
+from main.dims_reduction.fishers_discriminant import fishers_discriminant, overlap_coefficient
 
 # --------------------------------------------------
 # MAIN

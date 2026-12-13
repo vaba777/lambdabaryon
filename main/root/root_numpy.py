@@ -7,13 +7,15 @@ import re
 from pathlib import Path
 
 import matplotlib
-
 matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 import numpy as np
 import uproot
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.colors import LogNorm
+
+from main import RESULTS_DIR
 
 COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#4a3aa7"]  # one per ntuple
 CHUNK = 2_000_000  # rows histogrammed at a time
@@ -225,7 +227,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("rootfile")
-    ap.add_argument("-o", "--outdir", default="root_export")
+    ap.add_argument("-o", "--outdir", default=str(RESULTS_DIR/"root_export"))
     ap.add_argument("--bins", type=int, default=60, help="bins for ntuple variables")
     ap.add_argument("--logy", action="store_true", help="log y (and colour) scale")
     ap.add_argument("--full-range", action="store_true",
