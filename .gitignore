@@ -12,3 +12,4 @@
 *.js
 *.csv
 training_test_val_data/
+data/
