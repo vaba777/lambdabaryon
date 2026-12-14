@@ -1,107 +1,116 @@
+---
+title: "Code and Task Documentation"
+jupyter: python3
+---
+# Code and Task Documentation: Machine Learning for Lambda Baryon
 
-
-### Code and Task Documentation Machine Learning for Lambda Baryon
-
-#### Variables
+## Variables
 
 | Variable | Description |
-|----------|-------------|
+|:---|:---|
 | `massCand` | Invariant mass of the Λb candidate |
-| `ptLb`, `ptLc` | pT of the Λb and of the Λc |
-| `pt_Prong0`, `pt_Prong1` | pT of the two Λb daughters (Λc and π) |
+| `ptLb`, `ptLc` | Transverse momentum (\(p_T\)) of the Λb and Λc |
+| `pt_Prong0`, `pt_Prong1` | Transverse momentum of the two Λb daughters (Λc and π) |
 | `d0_Prong0`, `d0_Prong1` | Impact parameters of those two daughters: how far each track passes from the primary vertex |
 | `Prodd0` | `d0_Prong0 × d0_Prong1`; real displaced decays tend to give large negative values (opposite signs) |
 | `dca` | Distance of closest approach between the two Λb daughters |
 | `cosThetaStar` | Cosine of a daughter's angle to the Λb flight direction, in the Λb rest frame |
-| `Ct` | Proper decay length (c × proper decay time) |
+| `Ct` | Proper decay length (\(c\) × proper decay time) |
 | `NormDL` | Decay length divided by its uncertainty |
 | `ImpPar` | Impact parameter of the reconstructed Λb itself |
 | `cosp`, `cospXY` | Cosine of the pointing angle (between the candidate's momentum and its flight line), in 3D and in the transverse plane |
-| `pt_Prong0Lc`, `pt_Prong1Lc` | pT of the two Λc daughters (p and K⁰s) |
+| `pt_Prong0Lc`, `pt_Prong1Lc` | Transverse momentum of the two Λc daughters (p and K⁰s) |
 | `d0_Prong0Lc`, `d0_Prong1Lc` | Impact parameters of those two Λc daughters |
 | `cosv0pointinganglexyLc` | Transverse pointing-angle cosine of the K⁰s (the "V0") |
 | `normalizedv0decaylengthxyLc` | Transverse K⁰s decay length divided by its uncertainty |
 
+## Classification
 
- 
+Previous similar projects in the literature have used ensemble tree methods and neural networks.
 
-#### Classification
- 
+### Ensemble Trees
 
-What was used for similar projects in the literature is Tree Ensemble and Neural Network methods 
+The first approach considered was an ensemble tree method: the Gradient Boosting Classifier.
 
-##### Ensemble Trees
-
-First one will be a ensemble tree Gradient Boosting Classifier
-XG Boost is just a "optimized" version of the Gradient Boosting Tree method
+XGBoost is an optimized implementation of gradient-boosted decision trees.
 
 **First attempt**
-[GradientBoostingClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.GradientBoostingClassifier.html#sklearn.ensemble.GradientBoostingClassifier) from the scikit learn Pythoin library
 
-We need to decide on `n_estimators` which is the number of trees we want to use and the 
-`learning rate` for the Descent Gradient algorithm.\
-For trees, we also need to think about how to decide on split conditions and decide for a loss-function to optimize.\
+We initially considered [`GradientBoostingClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.GradientBoostingClassifier.html) from the scikit-learn Python library.
 
-Decided to continue with [HistGradientBoostingClassifier](https://scikit-learn.org/1.7/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html#sklearn.ensemble.HistGradientBoostingClassifier) because it is way more efficient. It bins the raw values into n=256 bins. Otherwise nothing changes.\
-For classification only the `log-loss` function is available.
+We need to choose `n_estimators`, the number of trees to use, and the `learning_rate` for the gradient descent algorithm.
 
-###### Results 
+For tree-based methods, we also need to consider how to determine the split conditions and which loss function to optimize.
 
-[AUC (Area Under the Receiver Operating Characteristic Curve)](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc):\
-Our AUC might always be high because background data is so much more so that the algorithm will correctly classify most of it but what we are interested in is signal.
+We decided to continue with [`HistGradientBoostingClassifier`](https://scikit-learn.org/1.7/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html) because it is significantly more computationally efficient. It bins the raw feature values into a fixed number of bins (255 in our configuration). For classification, the available loss function is `log_loss`.
 
-We use average precision instead to account for the class-imbalance:\
-Average Precision = $\sum_n (R_n - R_{n-1}) \cdot P_n$
+#### Results
 
-$P_n=\frac{T_p}{T_p + F_p}$\
-$R_n=\frac{T_P}{T_p + F_n}$
+[AUC (Area Under the Receiver Operating Characteristic Curve)](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc):
 
-This uses the hyperparameter: $[max iter=300, learning rate=0.1,max depth = 30, max bins = 255]$
+Our AUC might be misleadingly high because the background dataset is much larger than the signal dataset. The classifier can achieve a high score by correctly classifying most background events, whereas our main interest is in correctly identifying signal events.
 
-| Number of background datapoints | Avg precision |
-|--------------------------------:|--------------:|
-|10,000 bkg |avg precision 0.2294|
-|50,000 bkg |avg precision 0.3292|
-|200,000 bkg |avg precision 0.4022|
-|1,000,000 bkg |avg precision 0.4955|
-|2,500,000 bkg |avg precision 0.4850|
-|3,750,000 bkg |avg precision 0.5129|
-|10,000,000 bkg |avg precision 0.4950|
-|15,000,000 bkg |avg precision 0.5073|
+We therefore also use **Average Precision (AP)**, which is more informative when evaluating performance on imbalanced datasets:
+
+\[
+\mathrm{AP} = \sum_n (R_n - R_{n-1}) \cdot P_n
+\]
+
+where precision and recall are defined as
+
+\[
+P_n = \frac{TP}{TP + FP},
+\qquad
+R_n = \frac{TP}{TP + FN}.
+\]
+
+The following hyperparameters were used:
+
+- `max_iter = 300`
+- `learning_rate = 0.1`
+- `max_depth = 30`
+- `max_bins = 255`
+
+| Number of background datapoints | Average precision |
+|---:|---:|
+| 10,000 | 0.2294 |
+| 50,000 | 0.3292 |
+| 200,000 | 0.4022 |
+| 1,000,000 | 0.4955 |
+| 2,500,000 | 0.4850 |
+| 3,750,000 | 0.5129 |
+| 10,000,000 | 0.4950 |
+| 15,000,000 | 0.5073 |
 
 **Monte Carlo**\
-for `` "learning_rate": float(rng.uniform(0.01, 0.3)),
+for ``n_back=20_000_000``,
+`` "learning_rate": float(rng.uniform(0.01, 0.3)),
             "max_depth": int(rng.integers(11, 30)),
             "max_leaf_nodes": int(rng.integers(8, 128))``
 bin number fixed at = 255, max_iter = 100
 
 ```{r, echo=FALSE}
-knitr::kable(read.csv(here::here("results", "monte_carlo", "100__MonteCarlo_Results_20000000.csv")))
+knitr::kable(read.csv("./results/100__MonteCarlo_Results_20000000.csv"))
 ``` 
 
-![Hyperparameter tuning for n_data = 20_000_000](/figures/classification/GBT/hyperparameter_avgp_20000000.png){#fig-ams width=80%}
+![Hyperparameter tuning](./results/hyperparameter_avgp_20000000.png){#fig-ams width=80%}
 
-```{r, echo=FALSE}
-knitr::kable(read.csv(here::here("results", "monte_carlo", "100__MonteCarlo_Results_5000000.csv")))
-``` 
+### Neural Networks
 
-![Hyperparameter tuning for n_data = 5_000_000](/figures/classification/GBT/hyperparameter_avgp_5000000.png){#fig-ams width=80%}
+Several Python libraries are available for implementing neural networks:
 
+- [Scikit-learn supervised neural networks](https://scikit-learn.org/stable/modules/neural_networks_supervised.html): includes the Multi-layer Perceptron (MLP) algorithm.
+- [Scikit-learn unsupervised neural networks](https://scikit-learn.org/stable/modules/neural_networks_unsupervised.html): includes unsupervised neural network methods.
+- [TensorFlow](https://www.tensorflow.org/guide) and [PyTorch](https://docs.pytorch.org/docs/2.15/torch.html): dedicated deep-learning libraries that provide a wide range of neural network implementations.
 
-![Signal and Background overlap n_data = 20_000_000](/figures/classification/GBT/signal_background_overlap_20000000.png){#fig-ams width=80%}
+**Data normalization**
 
-Sci-kit learn then internally uses a cut-off rate of 0.5. We could also change that but we would probably need pretty agressive cutting to achieve a significantly better result with gradient boosted trees
+Data should be normalized before being fed into a neural network.
 
-#### Neural Networks
+The scikit-learn documentation for the Multi-layer Perceptron algorithm recommends normalizing the input data before training.
 
-Different python libraries\
-- [supervised](https://scikit-learn.org/stable/modules/neural_networks_supervised.html) Multi-layered-Perceptron algorithm and [unsupervised](https://scikit-learn.org/stable/modules/neural_networks_unsupervised.html) NN in scikit learn\
-- [Tensorflow](https://www.tensorflow.org/guide) and [Pytorch](https://docs.pytorch.org/docs/2.15/torch.html) are libraries solely for NNs: they both seem to focus more on standardized and preoptimized approaches. maybe not ideal for our use-case 
+See also this [Stack Overflow discussion](https://stackoverflow.com/questions/4674623/why-do-we-have-to-normalize-the-input-for-an-artificial-neural-network).
 
-**Normalize data before feeding into NN**\
-the scikit learn Docs for the multilayered Perceptron algorithm mentions to normalize data before start working with it in the NN.
-[Stackoverflow post](https://stackoverflow.com/questions/4674623/why-do-we-have-to-normalize-the-input-for-an-artificial-neural-network) about it\
+**Weight initialization**
 
-**Initialization**\
-
-[Wikipedia - Weight Initialization](https://en.wikipedia.org/wiki/Weight_initialization)
+See [Wikipedia: Weight Initialization](https://en.wikipedia.org/wiki/Weight_initialization).

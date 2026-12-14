@@ -16,7 +16,7 @@ if __name__ == "__main__":
     # --------------------------------------------------
 
     from main.dims_reduction import DATA_PATH, FIGS_DIR
-    from main.dims_reduction.root_inspector import get_rootdata
+    from main.root.root_inspector import get_rootdata
 
     X_sig, X_bac, variables = get_rootdata(DATA_PATH)
 

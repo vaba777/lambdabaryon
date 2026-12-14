@@ -73,6 +73,36 @@ def get_rootdata(data_path):
         X_sig = X_sig[sig_mask]
         X_bac = X_bac[bac_mask]
 
+        # Remove constant variables (useless)
+        sig_std = X_sig.std(axis=0)
+        bac_std = X_bac.std(axis=0)
+    
+        # Identify constant variables
+        const_mask = (sig_std == 0) & (bac_std == 0)
+    
+        if np.any(const_mask):
+            print("\nConstant variables detected:")
+            for var in np.array(variables)[const_mask]:
+                print(f"  - {var}")
+            
+            # Remove constant variables
+            X_sig = X_sig[:, ~const_mask]
+            X_bac = X_bac[:, ~const_mask]
+    
+            # Update variable list
+            variables = np.array(variables)[~const_mask]
+
+        n_vars = len(variables)
+        n_sig = len(X_sig)
+        n_bac = len(X_bac)
+    
+        print()
+        print(f"Load data")
+        print("-"*34)
+        print(f"Variables:               {n_vars:>9}")
+        print(f"Signal observations:     {n_sig:>9}")
+        print(f"Background observations: {n_bac:>9}")
+
     return X_sig, X_bac, variables
 
 # --------------------------------------------------

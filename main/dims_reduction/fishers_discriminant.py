@@ -78,7 +78,7 @@ def overlap_coefficient(z_sig, z_bac, bins=100):
 
 
 # --------------------------------------------------
-# MAIN
+# TEST FUNCTIONS
 # --------------------------------------------------
 
 if __name__ == "__main__":
@@ -87,8 +87,8 @@ if __name__ == "__main__":
     # 1. Load data
     # --------------------------------------------------
 
-    from main.dims_reduction import DATA_PATH, FIGS_DIR
-    from main.dims_reduction.root_inspector import get_rootdata
+    from main import DATA_PATH, FIGS_DIR
+    from main.root_inspector import get_rootdata
 
     X_sig, X_bac, variables = get_rootdata(DATA_PATH)
 
