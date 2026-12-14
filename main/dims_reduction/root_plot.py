@@ -3,7 +3,7 @@ import uproot
 import numpy as np
 import matplotlib.pyplot as plt
 
-from main import DATA_PATH, FIGS_DIR
+from main.dims_reduction import DATA_PATH, FIGS_DIR
 
 
 # --------------------------------------------------

@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import uproot
 
-with uproot.open("./AnalysisResults.root") as f:
+with uproot.open("./main/data/raw/AnalysisResults.root") as f:
     hists = {h.member("fName"): h for h in f["Lbtask/HistogramsUPG"]
              if h.classname.startswith("TH1")}
 

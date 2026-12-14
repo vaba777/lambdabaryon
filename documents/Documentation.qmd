@@ -70,17 +70,27 @@ This uses the hyperparameter: $[max iter=300, learning rate=0.1,max depth = 30, 
 |15,000,000 bkg |avg precision 0.5073|
 
 **Monte Carlo**\
-for ``n_back=20_000_000``,
-`` "learning_rate": float(rng.uniform(0.01, 0.3)),
+for `` "learning_rate": float(rng.uniform(0.01, 0.3)),
             "max_depth": int(rng.integers(11, 30)),
             "max_leaf_nodes": int(rng.integers(8, 128))``
 bin number fixed at = 255, max_iter = 100
 
 ```{r, echo=FALSE}
-knitr::kable(read.csv("./results/100__MonteCarlo_Results_20000000.csv"))
+knitr::kable(read.csv(here::here("results", "monte_carlo", "100__MonteCarlo_Results_20000000.csv")))
 ``` 
 
-![Hyperparameter tuning](./results/hyperparameter_avgp_20000000.png){#fig-ams width=80%}
+![Hyperparameter tuning for n_data = 20_000_000](/figures/classification/GBT/hyperparameter_avgp_20000000.png){#fig-ams width=80%}
+
+```{r, echo=FALSE}
+knitr::kable(read.csv(here::here("results", "monte_carlo", "100__MonteCarlo_Results_5000000.csv")))
+``` 
+
+![Hyperparameter tuning for n_data = 5_000_000](/figures/classification/GBT/hyperparameter_avgp_5000000.png){#fig-ams width=80%}
+
+
+![Signal and Background overlap n_data = 20_000_000](/figures/classification/GBT/signal_background_overlap_20000000.png){#fig-ams width=80%}
+
+Sci-kit learn then internally uses a cut-off rate of 0.5. We could also change that but we would probably need pretty agressive cutting to achieve a significantly better result with gradient boosted trees
 
 #### Neural Networks
 

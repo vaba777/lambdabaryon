@@ -17,6 +17,7 @@ from matplotlib.colors import LogNorm
 
 COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#4a3aa7"]  # one per ntuple
 CHUNK = 2_000_000  # rows histogrammed at a time
+RAW_DIR = Path("main/data/raw")  # relative to the project root
 
 plt.rcParams.update({
     "text.parse_math": False,  # show ROOT titles literally
@@ -224,8 +225,9 @@ def plot_trees(trees, plot_dir, pdf, store, bins, log, full_range):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("rootfile")
-    ap.add_argument("-o", "--outdir", default="root_export")
+    ap.add_argument("rootfile", help=f"file name inside {RAW_DIR}")
+    ap.add_argument("-o", "--outdir", default="main/data/preprocessed")
+    ap.add_argument("--figdir", default="figures/root/valentin")
     ap.add_argument("--bins", type=int, default=60, help="bins for ntuple variables")
     ap.add_argument("--logy", action="store_true", help="log y (and colour) scale")
     ap.add_argument("--full-range", action="store_true",
@@ -234,13 +236,18 @@ def main():
     ap.add_argument("--no-ntuples", action="store_true",
                     help="only process the stored histograms")
     args = ap.parse_args()
+    rootfile = RAW_DIR / args.rootfile
+    if not rootfile.is_file():
+        ap.error(f"file not found: {rootfile}")
 
     out_dir = Path(args.outdir)
-    plot_dir = out_dir / "plots"
+    fig_dir = Path(args.figdir)
+    plot_dir = fig_dir / "plots"
+    out_dir.mkdir(parents=True, exist_ok=True)
     plot_dir.mkdir(parents=True, exist_ok=True)
 
     found, skipped, trees, hist_store, tree_store = {}, [], {}, {}, {}
-    with uproot.open(args.rootfile) as f, PdfPages(out_dir / "all_plots.pdf") as pdf:
+    with uproot.open(rootfile) as f, PdfPages(fig_dir / "all_plots.pdf") as pdf:
         for key, cls in f.classnames(cycle=False).items():
             if cls.startswith("TDirectory"):
                 continue
@@ -267,7 +274,8 @@ def main():
                        args.full_range)
             np.savez_compressed(out_dir / "ntuple_histograms.npz", **tree_store)
 
-    print(f"\n{len(found)} stored histograms, {len(trees)} ntuples/trees -> {out_dir}/")
+    print(f"\n{len(found)} stored histograms, {len(trees)} ntuples/trees -> "
+      f"data: {out_dir}/, figures: {fig_dir}/")
     if skipped:
         print("Not processed (unsupported type):", *skipped, sep="\n  ")
 

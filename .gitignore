@@ -15,3 +15,5 @@ training_test_val_data/
 data/
 *.html
 *./quarto
+/.quarto/
+**/*.quarto_ipynb

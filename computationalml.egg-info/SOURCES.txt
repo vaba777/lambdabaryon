@@ -1,0 +1,17 @@
+pyproject.toml
+computationalml.egg-info/PKG-INFO
+computationalml.egg-info/SOURCES.txt
+computationalml.egg-info/dependency_links.txt
+computationalml.egg-info/top_level.txt
+main/dims_reduction/__init__.py
+main/dims_reduction/dims_reduction.py
+main/dims_reduction/fishers_discriminant.py
+main/dims_reduction/pca.py
+main/dims_reduction/root_inspector.py
+main/dims_reduction/root_plot.py
+main/mass_fitting/MultipleLinR.py
+main/mass_fitting/easy_Reg.py
+main/mass_fitting/linear_regression.py
+main/root/array_processing.py
+main/root/data_expl.py
+main/root/root_numpy.py

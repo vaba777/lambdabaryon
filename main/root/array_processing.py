@@ -4,15 +4,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-root = Path("root_export")
-out_dir = Path("training_test_val_data")
+root = Path("./main/data/raw")
+out_dir = Path("./main/data/training_test_val_data")
 out_dir.mkdir(parents=True, exist_ok=True)
 
 numb_obs = 5_000_000
 
 # ---------- column names ----------
-cols_background = json.load(open(root / "Lbtask_fNtupleLambdabUPGBackground_columns.json"))
-cols_signal = json.load(open(root / "Lbtask_fNtupleLambdabUPG_columns.json"))
+cols_background = json.load(open("main/data/preprocessed/Lbtask_fNtupleLambdabUPGBackground_columns.json"))
+cols_signal = json.load(open("main/data/preprocessed/Lbtask_fNtupleLambdabUPG_columns.json"))
 assert cols_background == cols_signal, "signal and background columns differ"
 
 # ---------- random subsample of the background ----------
@@ -32,7 +32,7 @@ background = pd.DataFrame(small, columns=cols_background)
 background = background.astype("float32")
 
 # ---------- build the DataFrames ----------
-signal = pd.DataFrame(np.load(root / "Lbtask_fNtupleLambdabUPG.npy"), columns=cols_signal)
+signal = pd.DataFrame(np.load("main/data/preprocessed/Lbtask_fNtupleLambdabUPG.npy"), columns=cols_signal)
 background = pd.DataFrame(small, columns=cols_background)
 
 signal["label"] = 1

@@ -56,8 +56,8 @@ if __name__ == "__main__":
     # 1. Load data
     # --------------------------------------------------
 
-    from main import DATA_PATH, FIGS_DIR
-    from main.root_inspector import get_rootdata
+    from main.dims_reduction import DATA_PATH, FIGS_DIR
+    from main.dims_reduction.root_inspector import get_rootdata
 
     X_sig, X_bac, variables = get_rootdata(DATA_PATH)
 
@@ -153,7 +153,7 @@ if __name__ == "__main__":
 
     fig.tight_layout()
 
-    out_name = FIGS_DIR / f"results/pca_result.png"
+    out_name = FIGS_DIR / f"pca_result.png"
     fig.savefig(out_name,dpi=300)
     
     plt.show()

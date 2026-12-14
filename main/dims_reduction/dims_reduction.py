@@ -1,7 +1,7 @@
 import numpy as np
 
-from main.pca import pca
-from main.fishers_discriminant import fishers_discriminant, overlap_coefficient
+from main.dims_reduction.pca import pca
+from main.dims_reduction.fishers_discriminant import fishers_discriminant, overlap_coefficient
 
 # --------------------------------------------------
 # MAIN
@@ -15,8 +15,8 @@ if __name__ == "__main__":
     # 1. Load data
     # --------------------------------------------------
 
-    from main import DATA_PATH, FIGS_DIR
-    from main.root_inspector import get_rootdata
+    from main.dims_reduction import DATA_PATH, FIGS_DIR
+    from main.dims_reduction.root_inspector import get_rootdata
 
     X_sig, X_bac, variables = get_rootdata(DATA_PATH)
 

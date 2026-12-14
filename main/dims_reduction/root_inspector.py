@@ -2,7 +2,7 @@
 import uproot
 import numpy as np
 
-from main import DATA_PATH
+from main.dims_reduction import DATA_PATH
 
 # --------------------------------------------------
 # FUNCTIONS
