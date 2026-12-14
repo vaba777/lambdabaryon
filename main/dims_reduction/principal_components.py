@@ -45,6 +45,31 @@ def pca(X_data):
 
     return mean, eigen_vals, eigen_vecs
 
+def project_to(X_data,new_basis):
+    """
+    Projects the data onto a new basis in the parameter space.
+
+    Parameters
+    ----------
+    X_data : numpy.ndarray, shape (N, D1)
+        Input data, where N is the number of observations (rows)
+        and D1 is the number of variables (columns).
+    
+    new_basis : numpy.ndarray, shape (D1, D2)
+        New basis in the variables space, where
+        D is the number of variables. It should be the same
+        size as in the X_data array.
+
+    Returns
+    -------
+    Y_data : numpy.ndarray, shape (N, D2)
+        Output data, X_data but in a different basis.
+    """
+
+    proj_data = X_data @ new_basis
+
+    return proj_data
+
 
 # --------------------------------------------------
 # TEST FUNCTIONS
@@ -121,7 +146,7 @@ if __name__ == "__main__":
     # 4. Project observations onto the PC
     # --------------------------------------------------
 
-    Z_data = Y_data @ principal_components
+    Z_data = project_to(Y_data,principal_components) 
 
     Z_sig = Z_data[:len(X_sig)]
     Z_bac = Z_data[len(X_sig):]
