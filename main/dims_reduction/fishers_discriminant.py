@@ -88,7 +88,7 @@ if __name__ == "__main__":
     # --------------------------------------------------
 
     from main import DATA_PATH, FIGS_DIR
-    from main.root_inspector import get_rootdata
+    from main.root.root_inspector import get_rootdata
 
     X_sig, X_bac, variables = get_rootdata(DATA_PATH)
 
