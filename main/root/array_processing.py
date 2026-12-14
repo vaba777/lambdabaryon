@@ -1,4 +1,15 @@
+"""
+This script is a data preparation stage that sits between 
+the original ROOT files and the classification script.
 
+This script doesnt read the ROOT file directly, the ROOT data 
+has already been exported into NumPy arrays (.npy) and JSON files 
+containing the column names. This script takes those intermediate files,
+selects a manageable subset of the background, combines signal and 
+background into a single dataset, and saves everything in Parquet format.
+
+The resulting Parquet file is what the classification script.
+"""
 # ==================================================
 # EXTERNAL LIBRARIES
 # ==================================================
@@ -17,7 +28,7 @@ from main import RESULTS_DIR
 # ==================================================
 
 # Directory containing the NumPy arrays exported from ROOT.
-root = RESULTS_DIR / "root_export"
+root_dir = RESULTS_DIR / "root_export"
 
 # Directory where the final machine-learning dataset will be stored.
 out_dir = RESULTS_DIR / "training_test_val_data"
@@ -38,10 +49,10 @@ numb_obs = 5_000_000
 # directly provide the corresponding DataFrame column names.
 # These JSON files contain the names in the correct column order.
 
-with open(root / "Lbtask_fNtupleLambdabUPGBackground_columns.json") as f:
+with open(root_dir / "Lbtask_fNtupleLambdabUPGBackground_columns.json") as f:
     cols_background = json.load(f)
 
-with open(root / "Lbtask_fNtupleLambdabUPG_columns.json") as f:
+with open(root_dir / "Lbtask_fNtupleLambdabUPG_columns.json") as f:
     cols_signal = json.load(f)
 
 # Ensure signal and background have identical feature names
@@ -61,7 +72,7 @@ assert cols_background == cols_signal, (
 # Instead, the operating system reads the required portions
 # from disk as they are accessed.
 background = np.load(
-    root / "Lbtask_fNtupleLambdabUPGBackground.npy",
+    root_dir / "Lbtask_fNtupleLambdabUPGBackground.npy",
     mmap_mode="r"
 )
 
@@ -118,7 +129,7 @@ for j in range(background.shape[1]):
 # Load the complete signal dataset into memory.
 # Unlike the background, no signal subsampling is performed.
 signal = pd.DataFrame(
-    np.load(root / "Lbtask_fNtupleLambdabUPG.npy"),
+    np.load(root_dir / "Lbtask_fNtupleLambdabUPG.npy"),
     columns=cols_signal
 )
 

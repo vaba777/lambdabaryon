@@ -28,6 +28,8 @@ from sklearn.model_selection import (
     train_test_split
 )
 
+from main import RESULTS_DIR
+
 
 # ==================================================
 # FUNCTIONS
@@ -360,7 +362,7 @@ if __name__ == "__main__":
     # --------------------------------------------------
 
     all_data = pd.read_parquet(
-        "training_test_val_data/training_5000000.parquet"
+        RESULTS_DIR / "training_test_val_data/training_5000000.parquet"
     )
 
     # Separate input features from target labels.
@@ -447,7 +449,7 @@ if __name__ == "__main__":
 
     # Save the results for later analysis.
     res_all.to_csv(
-        f"./results/{n_sim}__MonteCarlo_Results3.csv",
+        RESULTS_DIR / f"./BTree_hyperparameters/{n_sim}__MonteCarlo_Results3.csv",
         index=False
     )
 
