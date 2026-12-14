@@ -92,6 +92,17 @@ def get_rootdata(data_path):
             # Update variable list
             variables = np.array(variables)[~const_mask]
 
+        n_vars = len(variables)
+        n_sig = len(X_sig)
+        n_bac = len(X_bac)
+    
+        print()
+        print(f"Load data")
+        print("-"*34)
+        print(f"Variables:               {n_vars:>9}")
+        print(f"Signal observations:     {n_sig:>9}")
+        print(f"Background observations: {n_bac:>9}")
+
     return X_sig, X_bac, variables
 
 # --------------------------------------------------

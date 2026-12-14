@@ -15,17 +15,6 @@ from main.root.root_inspector import get_rootdata
 
 X_sig, X_bac, variables = get_rootdata(DATA_PATH)
 
-n_vars = len(variables)
-n_sig = len(X_sig)
-n_bac = len(X_bac)
-
-print()
-print(f"Load data")
-print("-"*34)
-print(f"Variables:               {n_vars:>9}")
-print(f"Signal observations:     {n_sig:>9}")
-print(f"Background observations: {n_bac:>9}")
-
 # --------------------------------------------------
 # 2. Background subsampling
 # --------------------------------------------------
@@ -188,6 +177,9 @@ top3_idx = np.argsort(fishers_power)[-3:][::-1]
 # Subsample background for visualization
 rng = np.random.default_rng(seed=42)
 
+n_sig = len(X_sig)
+n_bac = len(X_bac)
+
 bac_idx = rng.choice(n_bac, size=n_sig, replace=False)
 
 # Create 3D figure
@@ -241,8 +233,8 @@ top_idx = np.argsort(fishers_power)[::-1][:n_plot]
 # Subsample both classes for visualization
 rng = np.random.default_rng(seed=42)
 
-n_plot_sig = n_sig#min(20_000, n_sig)
-n_plot_bac = n_sig#min(20_000, n_bac)
+n_plot_sig = n_sig
+n_plot_bac = n_sig
 
 sig_idx = rng.choice(n_sig, size=n_plot_sig, replace=False)
 bac_idx = rng.choice(n_bac, size=n_plot_bac, replace=False)
