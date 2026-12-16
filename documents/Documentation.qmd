@@ -99,7 +99,7 @@ knitr::kable(read.csv("./results/100__MonteCarlo_Results_20000000.csv"))
 
 Several Python libraries are available for implementing neural networks:
 
-- [Scikit-learn supervised neural networks](https://scikit-learn.org/stable/modules/neural_networks_supervised.html): includes the Multi-layer Perceptron (MLP) algorithm.
+- [Scikit-learn supervised neural networks](https://scikit-learn.org/stable/modules/neural_networks_supervised.html):Multi-layer Perceptron (MLP) algorithm.
 - [Scikit-learn unsupervised neural networks](https://scikit-learn.org/stable/modules/neural_networks_unsupervised.html): includes unsupervised neural network methods.
 - [TensorFlow](https://www.tensorflow.org/guide) and [PyTorch](https://docs.pytorch.org/docs/2.15/torch.html): dedicated deep-learning libraries that provide a wide range of neural network implementations.
 
@@ -114,3 +114,9 @@ See also this [Stack Overflow discussion](https://stackoverflow.com/questions/46
 **Weight initialization**
 
 See [Wikipedia: Weight Initialization](https://en.wikipedia.org/wiki/Weight_initialization).
+
+Using [Multilayered-Perceptron algorithm](https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html#sklearn.neural_network.MLPClassifier) we only reach average precision of [0.0002, 0.0001] for n_bkg[5_000_000, 20_000_000] with the standard settings but without scaling.
+With scaling performance does not change at least for n_bkg = 5_000_000
+
+
+ Compute seems heavy - swith to tensorflow
